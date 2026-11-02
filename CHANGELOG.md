@@ -1,3 +1,7 @@
+## 0.1.6
+
+- Update dependencies
+
 ## 0.1.5
 
 - `homepage` and the Live demo badge point at packages.comapps.be, where the

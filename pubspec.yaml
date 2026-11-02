@@ -2,7 +2,7 @@ name: en16931_facturx
 description: >-
   The Factur-X profile of the European electronic invoice: its five levels,
   the rules each one asks for, and the hybrid PDF that carries the XML.
-version: 0.1.5
+version: 0.1.6
 homepage: https://packages.comapps.be/#en16931_facturx
 repository: https://github.com/raphrmx/en16931_facturx
 issue_tracker: https://github.com/raphrmx/en16931_facturx/issues
@@ -14,17 +14,20 @@ topics:
   - facturx
   - invoice
   - vat
+screenshots:
+  - description: Which packages to add for a Peppol, UBL.BE, XRechnung or Factur-X invoice, and what each one writes.
+    path: screenshots/situations.png
 
 environment:
   sdk: ^3.3.0
 
 dependencies:
-  archive: ^4.3.0
+  archive: ^4.6.0
   decimal: ^3.2.6
-  en16931: ^0.1.4
-  en16931_cii: ^0.1.5
+  en16931: ^0.1.6
+  en16931_cii: ^0.1.8
 
 dev_dependencies:
   lint: ^2.4.0
   test: ^1.25.7
-  xml: '>=6.5.0 <8.0.0'
+  xml: ^7.1.0
