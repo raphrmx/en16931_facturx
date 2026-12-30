@@ -9,7 +9,17 @@ on:
   # The weekly run lives in upstream.yml and calls this workflow, so its
   # outcome never lands on the build badge the README shows on pub.dev.
   workflow_call:
+    inputs:
+      channels:
+        description: >-
+          The SDK channels to build on, as a JSON list such as
+          '["stable", "beta"]'. Left empty, the build runs on the pinned SDK.
+        type: string
+        default: ''
 
+# A push builds on a pinned SDK (Flutter 3.50.4, Dart 3.14.5), so the badge
+# only moves when a commit does. Raise the pin in every job once upstream.yml
+# is green on a newer release.
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -17,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sdk: [stable, beta]
+        sdk: ${{ fromJSON(inputs.channels || '["3.14.5"]') }}
 
     # The beta leg is an early warning, not a gate.
     continue-on-error: ${{ matrix.sdk == 'beta' }}
@@ -69,7 +79,7 @@ jobs:
 
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          sdk: ${{ !inputs.channels && '3.14.5' || 'stable' }}
 
       - name: Install dependencies
         run: dart pub get
@@ -93,7 +103,7 @@ jobs:
 
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          sdk: ${{ !inputs.channels && '3.14.5' || 'stable' }}
 
       - name: Install dependencies
         run: dart pub get
